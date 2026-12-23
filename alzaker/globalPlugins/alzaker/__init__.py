@@ -28,6 +28,8 @@ confspec = {
 	"type": "integer(default=0)",
 	"interval": "integer(default=1)",
 	"volume": "integer(default=50)",
+	"counter_target": "integer(default=33)",
+	"counter_sound": "boolean(default=true)",
 }
 
 if config.conf is not None:
@@ -45,12 +47,14 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			NVDASettingsDialog.categoryClasses.append(AlzakerSettingsPanel)
 
 		self.last_zkr: Optional[str] = None
+		self.tasbih_count = 0
 		# Players currently feeding audio. Each one closes itself when its sound
 		# has finished, so a long session never keeps a device open per reminder.
 		self.players: set[Any] = set()
 		self._players_lock = threading.Lock()
 
 		self.resources_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), "resources")
+		self.tasbih_sound = os.path.join(self.resources_path, "tasbih.wav")
 		self.texts_cache: list[str] = []
 		self.audio_cache: list[str] = []
 		self._load_cache()
@@ -124,6 +128,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			NotificationMessage(_("Alzaker"), self.last_zkr).Show(50)
 
 	def _play_independent_audio(self, filepath: str) -> None:
+		self._play_sound(filepath)
+
+	def _play_sound(self, filepath: str) -> None:
 		try:
 			with wave.open(str(filepath), "rb") as wf:
 				player = nvwave.WavePlayer(
@@ -164,6 +171,26 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			ui.message(_("The adhkar file is missing or empty"))
 
 	script_force_reminder.__doc__ = _("Speak a random dhikr now")
+
+	@script(gesture="kb:NVDA+alt+c")
+	def script_count_tasbih(self, gesture: inputCore.InputGesture) -> None:
+		target = self.cfg["counter_target"]
+		self.tasbih_count += 1
+
+		if target > 0 and self.tasbih_count >= target:
+			if self.cfg["counter_sound"]:
+				self._play_sound(self.tasbih_sound)
+			ui.message(
+				_("{count}. You reached the target, the counter starts again from zero.").format(
+					count=self.tasbih_count
+				)
+			)
+			self.tasbih_count = 0
+			return
+
+		ui.message(str(self.tasbih_count))
+
+	script_count_tasbih.__doc__ = _("Count a tasbih and speak the number")
 
 	@script(gesture="kb:NVDA+alt+x")
 	def script_copy_last(self, gesture: inputCore.InputGesture) -> None:
