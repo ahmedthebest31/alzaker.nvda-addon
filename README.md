@@ -12,8 +12,8 @@ Alzaker is an NVDA screen reader add-on that reminds users of Islamic remembranc
 - **Toggle Sounds**: Quickly turn remembrance reminders on/off with `NVDA+Alt+Z`. Further customization available under `NVDA menu Preferences > Input gestures > alzaker`.
 - **Settings Page**: Personalize your experience by choosing between spoken TTS, recorded audio, or Windows notifications for remembrance delivery. Set your preferred reminder interval.
 - **Copy to Clipboard**: Copy the last spoken remembrance to the system clipboard with `NVDA+Alt+X`.
-- **Compatibility**: Tailored for modern NVDA versions, starting from 2019.3.
-- **Multilingual**: Supports English and Arabic.
+- **Compatibility**: Runs on NVDA 2019.3 and newer, on Windows.
+- **Multilingual**: The interface follows NVDA's language, in English or Arabic.
 
 ## Installation
 
@@ -29,6 +29,15 @@ For users on NVDA 2023.2 or newer:
 2. Open the downloaded add-on file and confirm the installation with "OK".
 3. NVDA will restart automatically. Enjoy the enhanced reminders with Alzaker!
 
+## Alzaker on Android
+
+The same adhkar as a phone app, also free and open source:
+
+[![Get it on Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png)](https://play.google.com/store/apps/details?id=com.ahmedsamy.alzaker)
+
+- Google Play: [الذاكر - رفيقك في ذكر الله](https://play.google.com/store/apps/details?id=com.ahmedsamy.alzaker)
+- Source code: [Alzaker-Android](https://github.com/ahmedthebest31/Alzaker-Android)
+
 ## Development
 
 The add-on is plain Python, and the tests do not need NVDA, a display or an audio device.
@@ -39,6 +48,8 @@ The add-on is plain Python, and the tests do not need NVDA, a display or an audi
 - `uv run ruff check alzaker tests` and `uv run ruff format alzaker tests` keep it clean.
 
 Continuous integration runs the lint, the format check and the tests on every push and pull request, then builds the `.nvda-addon` file and its checksum. A tag starting with `v` publishes that build as a release.
+
+The interface strings live in `alzaker/locale/`. Edit `alzaker/locale/ar/LC_MESSAGES/nvda.po` and compile it to `nvda.mo` next to it.
 
 ## Contributing
 
