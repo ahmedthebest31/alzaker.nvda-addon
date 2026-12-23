@@ -3,17 +3,24 @@ from types import SimpleNamespace
 from tests.conftest import load_plugin_module
 
 
+def make_plugin(module, tmp_path):
+	plugin = SimpleNamespace(
+		resources_path=str(tmp_path),
+		texts_cache=[],
+		audio_cache=[],
+		audio_texts={},
+	)
+	plugin._load_audio_texts = lambda: module.GlobalPlugin._load_audio_texts(plugin)
+	return plugin
+
+
 def test_load_cache_reads_azkar_text_file(monkeypatch, tmp_path):
 	azkar_file = tmp_path / "azkar.txt"
 	azkar_file.write_text("سبحان الله\nالحمد لله\nالله أكبر\n", encoding="utf-8")
 
 	plugin_module = load_plugin_module(monkeypatch)
 
-	plugin = SimpleNamespace(
-		resources_path=str(tmp_path),
-		texts_cache=[],
-		audio_cache=[],
-	)
+	plugin = make_plugin(plugin_module, tmp_path)
 	plugin_module.GlobalPlugin._load_cache(plugin)
 
 	assert len(plugin.texts_cache) == 3
@@ -23,11 +30,7 @@ def test_load_cache_reads_azkar_text_file(monkeypatch, tmp_path):
 def test_load_cache_handles_missing_text_file(monkeypatch, tmp_path):
 	plugin_module = load_plugin_module(monkeypatch)
 
-	plugin = SimpleNamespace(
-		resources_path=str(tmp_path),
-		texts_cache=[],
-		audio_cache=[],
-	)
+	plugin = make_plugin(plugin_module, tmp_path)
 	plugin_module.GlobalPlugin._load_cache(plugin)
 
 	assert plugin.texts_cache == []
@@ -42,11 +45,7 @@ def test_load_cache_reads_audio_files(monkeypatch, tmp_path):
 
 	plugin_module = load_plugin_module(monkeypatch)
 
-	plugin = SimpleNamespace(
-		resources_path=str(tmp_path),
-		texts_cache=[],
-		audio_cache=[],
-	)
+	plugin = make_plugin(plugin_module, tmp_path)
 	plugin_module.GlobalPlugin._load_cache(plugin)
 
 	assert len(plugin.audio_cache) == 2
