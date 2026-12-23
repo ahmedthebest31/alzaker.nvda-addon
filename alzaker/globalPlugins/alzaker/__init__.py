@@ -144,7 +144,17 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 		elif rem_type == 2:
 			self.last_zkr = choice(self.texts_cache)
-			NotificationMessage(_("Alzaker"), self.last_zkr).Show(50)
+			self._notify(self.last_zkr)
+
+	def _notify(self, text: str) -> None:
+		# A Windows notification with the normal timeout. If it cannot be shown,
+		# say the dhikr instead: this mode must never end in silence.
+		try:
+			shown = NotificationMessage(_("Alzaker"), text).Show()
+		except Exception:
+			shown = False
+		if not shown:
+			ui.message(text)
 
 	def _play_independent_audio(self, filepath: str) -> None:
 		# The text that goes with this sound is the only one that may be copied
