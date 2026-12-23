@@ -1,8 +1,8 @@
 # Alzaker
 
-[![CI](https://github.com/ahmedthebest31/alzaker.nvda-addon/actions/workflows/build_addon.yml/badge.svg)](https://github.com/ahmedthebest31/alzaker.nvda-addon/actions/workflows/build_addon.yml)
+[![build: failing](https://github.com/ahmedthebest31/alzaker.nvda-addon/actions/workflows/build_addon.yml/badge.svg)](https://github.com/ahmedthebest31/alzaker.nvda-addon/actions/workflows/build_addon.yml)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
-[![NVDA Compatibility](https://img.shields.io/badge/NVDA-2019.3%2B-brightgreen.svg)](https://www.nvaccess.org/download/)
+[![NVDA: 2019.3+](https://img.shields.io/badge/NVDA-2019.3%2B-brightgreen.svg)](https://www.nvaccess.org/download/)
 
 Alzaker is an NVDA screen reader add-on that reminds users of Islamic remembrances. Users can receive these reminders in multiple ways: spoken, audio, and Windows notifications, randomly at a user-specified interval.
 
