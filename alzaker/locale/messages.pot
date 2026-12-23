@@ -1,64 +1,75 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR ORGANIZATION
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2023-10-26 15:19+0300\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Project-Id-Version: alzaker 2.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/ahmedthebest31/alzaker.nvda-addon/issues\n"
+"POT-Creation-Date: 2026-12-23 11:30+0200\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=cp1252\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: pygettext.py 1.5\n"
 
-
-#:
-#: C:\Users\Mesteranas1\AppData\Roaming\nvda\addons\alzaker\globalPlugins\alzaker\__init__.py:37
-#: C:\Users\Mesteranas1\AppData\Roaming\nvda\addons\alzaker\globalPlugins\alzaker\__init__.py:42
-#: C:\Users\Mesteranas1\AppData\Roaming\nvda\addons\alzaker\globalPlugins\alzaker\__init__.py:65
-msgid "alzaker"
+#: alzaker/globalPlugins/alzaker/__init__.py:38
+#: alzaker/globalPlugins/alzaker/__init__.py:124
+#: alzaker/globalPlugins/alzaker/settings.py:17
+msgid "Alzaker"
 msgstr ""
 
-#:
-#: C:\Users\Mesteranas1\AppData\Roaming\nvda\addons\alzaker\globalPlugins\alzaker\__init__.py:45
-msgid "type"
+#: alzaker/globalPlugins/alzaker/__init__.py:166
+msgid "Speak a random dhikr now"
 msgstr ""
 
-#:
-#: C:\Users\Mesteranas1\AppData\Roaming\nvda\addons\alzaker\globalPlugins\alzaker\__init__.py:47
-msgid "duration"
+#: alzaker/globalPlugins/alzaker/__init__.py:176
+msgid "Copy the last dhikr to the clipboard"
 msgstr ""
 
-#:
-#: C:\Users\Mesteranas1\AppData\Roaming\nvda\addons\alzaker\globalPlugins\alzaker\__init__.py:49
-msgid "Notification"
+#: alzaker/globalPlugins/alzaker/__init__.py:164
+msgid "The adhkar file is missing or empty"
 msgstr ""
 
-#:
-#: C:\Users\Mesteranas1\AppData\Roaming\nvda\addons\alzaker\globalPlugins\alzaker\__init__.py:49
-msgid "sound"
+#: alzaker/globalPlugins/alzaker/__init__.py:172
+msgid "The last dhikr was copied to the clipboard"
 msgstr ""
 
-#:
-#: C:\Users\Mesteranas1\AppData\Roaming\nvda\addons\alzaker\globalPlugins\alzaker\__init__.py:49
-msgid "speak"
+#: alzaker/globalPlugins/alzaker/__init__.py:174
+msgid "No dhikr has been spoken yet to copy"
 msgstr ""
 
-#:
-#: C:\Users\Mesteranas1\AppData\Roaming\nvda\addons\alzaker\globalPlugins\alzaker\__init__.py:52
-msgid "donate"
+#: alzaker/globalPlugins/alzaker/settings.py:22
+msgid "The Alzaker settings panel is not connected to the add-on"
 msgstr ""
 
-#:
-#: C:\Users\Mesteranas1\AppData\Roaming\nvda\addons\alzaker\globalPlugins\alzaker\__init__.py:63
-msgid "currency converter"
+#: alzaker/globalPlugins/alzaker/settings.py:28
+msgid "Enable automatic Alzaker reminders"
 msgstr ""
 
-#:
-#: C:\Users\Mesteranas1\AppData\Roaming\nvda\addons\alzaker\globalPlugins\alzaker\__init__.py:70
-msgid "view random 1"
+#: alzaker/globalPlugins/alzaker/settings.py:32
+msgid "Reminder type:"
 msgstr ""
 
+#: alzaker/globalPlugins/alzaker/settings.py:34
+msgid "Spoken (TTS)"
+msgstr ""
+
+#: alzaker/globalPlugins/alzaker/settings.py:34
+msgid "Audio files"
+msgstr ""
+
+#: alzaker/globalPlugins/alzaker/settings.py:34
+msgid "Windows notification"
+msgstr ""
+
+#: alzaker/globalPlugins/alzaker/settings.py:38
+msgid "Minutes between reminders:"
+msgstr ""
+
+#: alzaker/globalPlugins/alzaker/settings.py:43
+msgid "Audio volume:"
+msgstr ""
+
+#: alzaker/globalPlugins/alzaker/settings.py:48
+msgid "Donate to the developer"
+msgstr ""
+
+#: alzaker/globalPlugins/alzaker/settings.py:70
+msgid "Please wait..."
+msgstr ""
