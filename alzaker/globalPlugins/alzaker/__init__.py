@@ -1,21 +1,22 @@
 from __future__ import annotations
 
 import os
-import wave
 import threading
+import wave
 from random import choice
 from typing import Any, Optional
 
-import core
+import addonHandler
 import api
-import ui
 import config
-import nvwave
-import inputCore
 import globalPluginHandler
+import inputCore
+import nvwave
+import ui
+import wx
+from gui.settingsDialogs import NVDASettingsDialog
 from scriptHandler import script
 from wx.adv import NotificationMessage
-import addonHandler
 
 from .settings import AlzakerSettingsPanel
 
@@ -40,13 +41,14 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		super().__init__(*args, **kwargs)
 
 		AlzakerSettingsPanel.main_plugin = self
-		from gui.settingsDialogs import NVDASettingsDialog
-
 		if AlzakerSettingsPanel not in NVDASettingsDialog.categoryClasses:
 			NVDASettingsDialog.categoryClasses.append(AlzakerSettingsPanel)
 
 		self.last_zkr: Optional[str] = None
-		self.active_player: Optional[nvwave.WavePlayer] = None
+		# Players currently feeding audio. Each one closes itself when its sound
+		# has finished, so a long session never keeps a device open per reminder.
+		self.players: set[Any] = set()
+		self._players_lock = threading.Lock()
 
 		self.resources_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), "resources")
 		self.texts_cache: list[str] = []
@@ -99,7 +101,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			if not self.cfg["enabled"]:
 				break
 
-			core.callLater(10, self.trigger_reminder)
+			# The reminder has to reach the GUI from the main thread, not this one.
+			wx.CallAfter(self.trigger_reminder)
 
 	def trigger_reminder(self) -> None:
 		if not self.texts_cache and self.cfg["type"] != 1:
@@ -128,18 +131,29 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				)
 				player.setVolume(all=self.cfg["volume"] / 100)
 				data = wf.readframes(wf.getnframes())
-				self.active_player = player
+		except Exception:
+			return
 
-			# الحل الهندسي: تشغيل بيانات الصوت في Thread فرعي لمنع الشلل
-			def feed_worker() -> None:
-				try:
-					player.feed(data)
-				except Exception:
-					pass
+		with self._players_lock:
+			self.players.add(player)
 
-			threading.Thread(target=feed_worker, daemon=True).start()
+		# Feeding on its own thread keeps NVDA responsive while the file plays.
+		threading.Thread(target=self._feed_player, args=(player, data), daemon=True).start()
+
+	def _feed_player(self, player: Any, data: bytes) -> None:
+		try:
+			player.feed(data)
+			player.idle()
 		except Exception:
 			pass
+		finally:
+			try:
+				player.stop()
+				player.close()
+			except Exception:
+				pass
+			with self._players_lock:
+				self.players.discard(player)
 
 	@script(gesture="kb:NVDA+alt+z")
 	def script_force_reminder(self, gesture: inputCore.InputGesture) -> None:
@@ -163,10 +177,16 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	def terminate(self) -> None:
 		self.stop_event.set()
-		if self.active_player:
-			self.active_player.stop()
 
-		from gui.settingsDialogs import NVDASettingsDialog
+		with self._players_lock:
+			players = list(self.players)
+			self.players.clear()
+		for player in players:
+			try:
+				player.stop()
+				player.close()
+			except Exception:
+				pass
 
 		try:
 			NVDASettingsDialog.categoryClasses.remove(AlzakerSettingsPanel)
