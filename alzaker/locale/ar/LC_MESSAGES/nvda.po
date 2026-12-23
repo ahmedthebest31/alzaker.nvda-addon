@@ -13,29 +13,29 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
-#: alzaker/globalPlugins/alzaker/__init__.py:38
-#: alzaker/globalPlugins/alzaker/__init__.py:124
+#: alzaker/globalPlugins/alzaker/__init__.py:41
+#: alzaker/globalPlugins/alzaker/__init__.py:147
 #: alzaker/globalPlugins/alzaker/settings.py:17
 msgid "Alzaker"
 msgstr "الذاكر"
 
-#: alzaker/globalPlugins/alzaker/__init__.py:166
+#: alzaker/globalPlugins/alzaker/__init__.py:195
 msgid "Speak a random dhikr now"
 msgstr "نطق ذكر عشوائي فوراً"
 
-#: alzaker/globalPlugins/alzaker/__init__.py:176
+#: alzaker/globalPlugins/alzaker/__init__.py:225
 msgid "Copy the last dhikr to the clipboard"
 msgstr "نسخ الذكر الأخير إلى الحافظة"
 
-#: alzaker/globalPlugins/alzaker/__init__.py:164
+#: alzaker/globalPlugins/alzaker/__init__.py:193
 msgid "The adhkar file is missing or empty"
 msgstr "ملف الأذكار غير موجود أو فارغ"
 
-#: alzaker/globalPlugins/alzaker/__init__.py:172
+#: alzaker/globalPlugins/alzaker/__init__.py:221
 msgid "The last dhikr was copied to the clipboard"
 msgstr "تم نسخ الذكر الأخير إلى الحافظة"
 
-#: alzaker/globalPlugins/alzaker/__init__.py:174
+#: alzaker/globalPlugins/alzaker/__init__.py:223
 msgid "No dhikr has been spoken yet to copy"
 msgstr "لم يتم نطق أي ذكر لنسخه بعد"
 
@@ -71,10 +71,26 @@ msgstr "المدة بين كل تذكير (بالدقائق):"
 msgid "Audio volume:"
 msgstr "مستوى الصوت للملفات الصوتية:"
 
-#: alzaker/globalPlugins/alzaker/settings.py:48
+#: alzaker/globalPlugins/alzaker/settings.py:57
 msgid "Donate to the developer"
 msgstr "تبرع للمطور"
 
-#: alzaker/globalPlugins/alzaker/settings.py:70
+#: alzaker/globalPlugins/alzaker/__init__.py:215
+msgid "Count a tasbih and speak the number"
+msgstr "عدّ التسبيح ونطق الرقم"
+
+#: alzaker/globalPlugins/alzaker/settings.py:49
+msgid "Tasbih target:"
+msgstr "هدف التسبيح:"
+
+#: alzaker/globalPlugins/alzaker/settings.py:53
+msgid "Play a sound when the tasbih target is reached"
+msgstr "تشغيل صوت عند الوصول إلى هدف التسبيح"
+
+#: alzaker/globalPlugins/alzaker/__init__.py:206
+msgid "{count}. You reached the target, the counter starts again from zero."
+msgstr "{count}. وصلت إلى الهدف، وسيبدأ العداد من جديد."
+
+#: alzaker/globalPlugins/alzaker/settings.py:81
 msgid "Please wait..."
 msgstr "يرجى الانتظار..."
