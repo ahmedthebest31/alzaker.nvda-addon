@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import threading
 import wave
@@ -57,6 +58,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self.tasbih_sound = os.path.join(self.resources_path, "tasbih.wav")
 		self.texts_cache: list[str] = []
 		self.audio_cache: list[str] = []
+		# Each audio file's own dhikr, from resources/audio_texts.json.
+		self.audio_texts: dict[str, str] = {}
 		self._load_cache()
 
 		self.worker_thread: Optional[threading.Thread] = None
@@ -81,6 +84,22 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				]
 			except OSError:
 				pass
+
+		self._load_audio_texts()
+
+	def _load_audio_texts(self) -> None:
+		map_file = os.path.join(self.resources_path, "audio_texts.json")
+		self.audio_texts = {}
+		if not os.path.exists(map_file):
+			return
+		try:
+			with open(map_file, encoding="utf-8") as file:
+				loaded = json.load(file)
+		except (OSError, ValueError):
+			return
+		if not isinstance(loaded, dict):
+			return
+		self.audio_texts = {str(name): str(text).strip() for name, text in loaded.items() if str(text).strip()}
 
 	@property
 	def cfg(self) -> dict[str, Any]:
@@ -128,6 +147,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			NotificationMessage(_("Alzaker"), self.last_zkr).Show(50)
 
 	def _play_independent_audio(self, filepath: str) -> None:
+		# The text that goes with this sound is the only one that may be copied
+		# while it plays; a sound with no known text leaves nothing to copy.
+		self.last_zkr = self.audio_texts.get(os.path.basename(filepath)) or None
 		self._play_sound(filepath)
 
 	def _play_sound(self, filepath: str) -> None:
