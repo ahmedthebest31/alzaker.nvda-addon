@@ -8,29 +8,29 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: alzaker/globalPlugins/alzaker/__init__.py:38
-#: alzaker/globalPlugins/alzaker/__init__.py:124
+#: alzaker/globalPlugins/alzaker/__init__.py:41
+#: alzaker/globalPlugins/alzaker/__init__.py:147
 #: alzaker/globalPlugins/alzaker/settings.py:17
 msgid "Alzaker"
 msgstr ""
 
-#: alzaker/globalPlugins/alzaker/__init__.py:166
+#: alzaker/globalPlugins/alzaker/__init__.py:195
 msgid "Speak a random dhikr now"
 msgstr ""
 
-#: alzaker/globalPlugins/alzaker/__init__.py:176
+#: alzaker/globalPlugins/alzaker/__init__.py:225
 msgid "Copy the last dhikr to the clipboard"
 msgstr ""
 
-#: alzaker/globalPlugins/alzaker/__init__.py:164
+#: alzaker/globalPlugins/alzaker/__init__.py:193
 msgid "The adhkar file is missing or empty"
 msgstr ""
 
-#: alzaker/globalPlugins/alzaker/__init__.py:172
+#: alzaker/globalPlugins/alzaker/__init__.py:221
 msgid "The last dhikr was copied to the clipboard"
 msgstr ""
 
-#: alzaker/globalPlugins/alzaker/__init__.py:174
+#: alzaker/globalPlugins/alzaker/__init__.py:223
 msgid "No dhikr has been spoken yet to copy"
 msgstr ""
 
@@ -66,10 +66,26 @@ msgstr ""
 msgid "Audio volume:"
 msgstr ""
 
-#: alzaker/globalPlugins/alzaker/settings.py:48
+#: alzaker/globalPlugins/alzaker/settings.py:57
 msgid "Donate to the developer"
 msgstr ""
 
-#: alzaker/globalPlugins/alzaker/settings.py:70
+#: alzaker/globalPlugins/alzaker/__init__.py:215
+msgid "Count a tasbih and speak the number"
+msgstr ""
+
+#: alzaker/globalPlugins/alzaker/settings.py:49
+msgid "Tasbih target:"
+msgstr ""
+
+#: alzaker/globalPlugins/alzaker/settings.py:53
+msgid "Play a sound when the tasbih target is reached"
+msgstr ""
+
+#: alzaker/globalPlugins/alzaker/__init__.py:206
+msgid "{count}. You reached the target, the counter starts again from zero."
+msgstr ""
+
+#: alzaker/globalPlugins/alzaker/settings.py:81
 msgid "Please wait..."
 msgstr ""
