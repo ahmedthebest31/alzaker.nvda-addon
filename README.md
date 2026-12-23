@@ -11,7 +11,8 @@ Alzaker is an NVDA screen reader add-on that reminds users of Islamic remembranc
 
 - **Toggle Sounds**: Quickly turn remembrance reminders on/off with `NVDA+Alt+Z`. Further customization available under `NVDA menu Preferences > Input gestures > alzaker`.
 - **Settings Page**: Personalize your experience by choosing between spoken TTS, recorded audio, or Windows notifications for remembrance delivery. Set your preferred reminder interval.
-- **Copy to Clipboard**: Copy the last spoken remembrance to the system clipboard with `NVDA+Alt+X`.
+- **Copy to Clipboard**: Copy the last spoken remembrance to the system clipboard with `NVDA+Alt+X`. When a recorded audio reminder plays, the text copied is that recording's own dhikr.
+- **Tasbih Counter**: Count with `NVDA+Alt+C`. The number is spoken as you go, and when you reach your target (33 by default) a sound plays, NVDA says you reached it, and the counter starts again from zero. The target and the sound are on the same settings page.
 - **Compatibility**: Runs on NVDA 2019.3 and newer, on Windows.
 - **Multilingual**: The interface follows NVDA's language, in English or Arabic.
 
@@ -52,6 +53,8 @@ The add-on is plain Python, and the tests do not need NVDA, a display or an audi
 Continuous integration runs the lint, the format check and the tests on every push and pull request, then builds the `.nvda-addon` file and its checksum. A tag starting with `v` publishes that build as a release.
 
 The interface strings live in `alzaker/locale/`. Edit `alzaker/locale/ar/LC_MESSAGES/nvda.po` and compile it to `nvda.mo` next to it.
+
+`alzaker/globalPlugins/alzaker/resources/audio_texts.json` maps each recorded reminder to its own dhikr text, as `{"1.wav": "the dhikr that recording says", ...}`. A recording with no entry there leaves nothing to copy, rather than copying another dhikr.
 
 ## Contributing
 
