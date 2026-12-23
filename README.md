@@ -1,6 +1,7 @@
 # Alzaker
 
-[![build: failing](https://github.com/ahmedthebest31/alzaker.nvda-addon/actions/workflows/build_addon.yml/badge.svg)](https://github.com/ahmedthebest31/alzaker.nvda-addon/actions/workflows/build_addon.yml)
+[![downloads: 8.6k](https://img.shields.io/github/downloads/ahmedthebest31/alzaker.nvda-addon/total)](https://github.com/ahmedthebest31/alzaker.nvda-addon/releases)
+[![build: passing](https://github.com/ahmedthebest31/alzaker.nvda-addon/actions/workflows/build_addon.yml/badge.svg)](https://github.com/ahmedthebest31/alzaker.nvda-addon/actions/workflows/build_addon.yml)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 [![NVDA: 2019.3+](https://img.shields.io/badge/NVDA-2019.3%2B-brightgreen.svg)](https://www.nvaccess.org/download/)
 
@@ -27,6 +28,17 @@ For users on NVDA 2023.2 or newer:
 1. Visit the [Releases](https://github.com/ahmedthebest31/alzaker.nvda-addon/releases/) section and download the latest release.
 2. Open the downloaded add-on file and confirm the installation with "OK".
 3. NVDA will restart automatically. Enjoy the enhanced reminders with Alzaker!
+
+## Development
+
+The add-on is plain Python, and the tests do not need NVDA, a display or an audio device.
+
+- Python 3.11 or newer, and [uv](https://docs.astral.sh/uv/).
+- `uv sync` installs the tooling.
+- `uv run pytest tests` runs the suite.
+- `uv run ruff check alzaker tests` and `uv run ruff format alzaker tests` keep it clean.
+
+Continuous integration runs the lint, the format check and the tests on every push and pull request, then builds the `.nvda-addon` file and its checksum. A tag starting with `v` publishes that build as a release.
 
 ## Contributing
 
