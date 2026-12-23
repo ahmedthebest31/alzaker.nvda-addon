@@ -45,6 +45,15 @@ class AlzakerSettingsPanel(SettingsPanel):
 			wx.Slider(self, name="vol_lbl", value=cfg["volume"], minValue=0, maxValue=100, style=wx.SL_HORIZONTAL)
 		)
 
+		# Tasbih counter: the number to reach, and whether it makes a sound.
+		sHelper.addItem(wx.StaticText(self, label=_("Tasbih target:"), name="target_lbl"))
+		self.spin_target = sHelper.addItem(wx.SpinCtrl(self, name="target_lbl", min=1, max=9999))
+		self.spin_target.SetValue(cfg["counter_target"] if cfg["counter_target"] > 0 else 33)
+		self.chk_counter_sound = sHelper.addItem(
+			wx.CheckBox(self, label=_("Play a sound when the tasbih target is reached"))
+		)
+		self.chk_counter_sound.SetValue(cfg["counter_sound"])
+
 		btn_donate = sHelper.addItem(wx.Button(self, label=_("Donate to the developer")))
 		btn_donate.Bind(wx.EVT_BUTTON, self.on_donate)
 
@@ -61,6 +70,8 @@ class AlzakerSettingsPanel(SettingsPanel):
 		cfg["type"] = self.choice_type.GetSelection()
 		cfg["interval"] = self.spin_interval.GetValue()
 		cfg["volume"] = self.slider_volume.GetValue()
+		cfg["counter_target"] = self.spin_target.GetValue()
+		cfg["counter_sound"] = self.chk_counter_sound.GetValue()
 		config.conf.save()
 
 		# Apply the new interval and type without restarting NVDA.
