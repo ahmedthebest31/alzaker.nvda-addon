@@ -35,7 +35,7 @@ if config.conf is not None:
 
 
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
-	scriptCategory = "الذاكر"
+	scriptCategory = _("Alzaker")
 
 	def __init__(self, *args: Any, **kwargs: Any):
 		super().__init__(*args, **kwargs)
@@ -121,7 +121,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 		elif rem_type == 2:
 			self.last_zkr = choice(self.texts_cache)
-			NotificationMessage("الذاكر", self.last_zkr).Show(50)
+			NotificationMessage(_("Alzaker"), self.last_zkr).Show(50)
 
 	def _play_independent_audio(self, filepath: str) -> None:
 		try:
@@ -161,19 +161,19 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self.last_zkr = choice(self.texts_cache)
 			ui.message(self.last_zkr)
 		else:
-			ui.message("ملف الأذكار غير موجود أو فارغ")
+			ui.message(_("The adhkar file is missing or empty"))
 
-	script_force_reminder.__doc__ = "نطق ذكر عشوائي فوراً"
+	script_force_reminder.__doc__ = _("Speak a random dhikr now")
 
 	@script(gesture="kb:NVDA+alt+x")
 	def script_copy_last(self, gesture: inputCore.InputGesture) -> None:
 		if self.last_zkr:
 			if api.copyToClip(self.last_zkr):
-				ui.message("تم نسخ الذكر الأخير إلى الحافظة")
+				ui.message(_("The last dhikr was copied to the clipboard"))
 		else:
-			ui.message("لم يتم نطق أي ذكر لنسخه بعد")
+			ui.message(_("No dhikr has been spoken yet to copy"))
 
-	script_copy_last.__doc__ = "نسخ الذكر الأخير إلى الحافظة"
+	script_copy_last.__doc__ = _("Copy the last dhikr to the clipboard")
 
 	def terminate(self) -> None:
 		self.stop_event.set()
