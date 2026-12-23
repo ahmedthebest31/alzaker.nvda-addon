@@ -1,4 +1,5 @@
 import json
+import pathlib
 from types import SimpleNamespace
 
 from tests.conftest import load_plugin_module
@@ -59,3 +60,37 @@ def test_a_sound_without_a_known_text_leaves_nothing_to_copy(monkeypatch):
 
 	assert plugin.last_zkr is None
 	assert played == ["/resources/sounds/9.wav"]
+
+
+RESOURCES = pathlib.Path(__file__).resolve().parent.parent / "alzaker" / "globalPlugins" / "alzaker" / "resources"
+
+
+def test_every_bundled_recording_has_its_own_text(monkeypatch):
+	module = load_plugin_module(monkeypatch)
+	plugin = SimpleNamespace(resources_path=str(RESOURCES), audio_texts={})
+
+	module.GlobalPlugin._load_audio_texts(plugin)
+
+	sounds = sorted(path.name for path in (RESOURCES / "sounds").glob("*.wav"))
+	assert sounds, "the add-on ships no sounds"
+	assert sorted(plugin.audio_texts) == sounds
+
+
+def test_copying_after_a_recording_copies_that_recording(monkeypatch):
+	module = load_plugin_module(monkeypatch)
+	plugin = SimpleNamespace(resources_path=str(RESOURCES), audio_texts={}, last_zkr=None)
+	module.GlobalPlugin._load_audio_texts(plugin)
+	plugin._play_sound = lambda path: None
+
+	copied = []
+	monkeypatch.setattr(__import__("api"), "copyToClip", lambda text: copied.append(text) or True, raising=False)
+	messages = []
+	monkeypatch.setattr(__import__("ui"), "message", lambda msg: messages.append(msg), raising=False)
+
+	for name in sorted(plugin.audio_texts):
+		plugin.last_zkr = None
+		module.GlobalPlugin._play_independent_audio(plugin, str(RESOURCES / "sounds" / name))
+		module.GlobalPlugin.script_copy_last(plugin, None)
+		assert copied[-1] == plugin.audio_texts[name]
+
+	assert len(copied) == len(plugin.audio_texts)
