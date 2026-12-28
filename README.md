@@ -1,6 +1,6 @@
 # Alzaker
 
-[![downloads: 8.6k](https://img.shields.io/github/downloads/ahmedthebest31/alzaker.nvda-addon/total)](https://github.com/ahmedthebest31/alzaker.nvda-addon/releases)
+[![downloads: 8.7k](https://img.shields.io/github/downloads/ahmedthebest31/alzaker.nvda-addon/total)](https://github.com/ahmedthebest31/alzaker.nvda-addon/releases)
 [![build: passing](https://github.com/ahmedthebest31/alzaker.nvda-addon/actions/workflows/build_addon.yml/badge.svg)](https://github.com/ahmedthebest31/alzaker.nvda-addon/actions/workflows/build_addon.yml)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 [![NVDA: 2019.3+](https://img.shields.io/badge/NVDA-2019.3%2B-brightgreen.svg)](https://www.nvaccess.org/download/)
