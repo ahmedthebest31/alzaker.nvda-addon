@@ -213,7 +213,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			if self.cfg["counter_sound"]:
 				self._play_sound(self.tasbih_sound)
 			ui.message(
-				_("{count}. You reached the target, the counter starts again from zero.").format(
+				_("{count}. You reached the target, so the counter starts again from zero.").format(
 					count=self.tasbih_count
 				)
 			)
@@ -230,7 +230,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			if api.copyToClip(self.last_zkr):
 				ui.message(_("The last dhikr was copied to the clipboard"))
 		else:
-			ui.message(_("No dhikr has been spoken yet to copy"))
+			ui.message(_("There is no dhikr to copy yet"))
 
 	script_copy_last.__doc__ = _("Copy the last dhikr to the clipboard")
 

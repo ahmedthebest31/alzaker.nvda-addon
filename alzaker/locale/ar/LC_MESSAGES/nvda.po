@@ -36,8 +36,8 @@ msgid "The last dhikr was copied to the clipboard"
 msgstr "تم نسخ الذكر الأخير إلى الحافظة"
 
 #: alzaker/globalPlugins/alzaker/__init__.py:223
-msgid "No dhikr has been spoken yet to copy"
-msgstr "لم يتم نطق أي ذكر لنسخه بعد"
+msgid "There is no dhikr to copy yet"
+msgstr "لا يوجد ذكر لنسخه بعد"
 
 #: alzaker/globalPlugins/alzaker/settings.py:22
 msgid "The Alzaker settings panel is not connected to the add-on"
@@ -88,7 +88,7 @@ msgid "Play a sound when the tasbih target is reached"
 msgstr "تشغيل صوت عند الوصول إلى هدف التسبيح"
 
 #: alzaker/globalPlugins/alzaker/__init__.py:206
-msgid "{count}. You reached the target, the counter starts again from zero."
+msgid "{count}. You reached the target, so the counter starts again from zero."
 msgstr "{count}. وصلت إلى الهدف، وسيبدأ العداد من جديد."
 
 #: alzaker/globalPlugins/alzaker/settings.py:81

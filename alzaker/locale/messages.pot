@@ -31,7 +31,7 @@ msgid "The last dhikr was copied to the clipboard"
 msgstr ""
 
 #: alzaker/globalPlugins/alzaker/__init__.py:223
-msgid "No dhikr has been spoken yet to copy"
+msgid "There is no dhikr to copy yet"
 msgstr ""
 
 #: alzaker/globalPlugins/alzaker/settings.py:22
@@ -83,7 +83,7 @@ msgid "Play a sound when the tasbih target is reached"
 msgstr ""
 
 #: alzaker/globalPlugins/alzaker/__init__.py:206
-msgid "{count}. You reached the target, the counter starts again from zero."
+msgid "{count}. You reached the target, so the counter starts again from zero."
 msgstr ""
 
 #: alzaker/globalPlugins/alzaker/settings.py:81
