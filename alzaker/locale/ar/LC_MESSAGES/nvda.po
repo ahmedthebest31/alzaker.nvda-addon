@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: alzaker 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ahmedthebest31/alzaker.nvda-addon/issues\n"
 "POT-Creation-Date: 2026-12-23 11:30+0200\n"
-"PO-Revision-Date: 2026-12-23 11:30+0200\n"
+"PO-Revision-Date: 2027-01-01 20:15+0200\n"
 "Last-Translator: Ahmed Samy <ahmedthebest31@gmail.com>\n"
 "Language-Team: Arabic\n"
 "Language: ar\n"
@@ -41,11 +41,11 @@ msgstr "لم يتم نطق أي ذكر لنسخه بعد"
 
 #: alzaker/globalPlugins/alzaker/settings.py:22
 msgid "The Alzaker settings panel is not connected to the add-on"
-msgstr "البلجن الأساسي غير متصل بالواجهة"
+msgstr "لوحة إعدادات الذاكر غير متصلة بالإضافة"
 
 #: alzaker/globalPlugins/alzaker/settings.py:28
 msgid "Enable automatic Alzaker reminders"
-msgstr "تفعيل إضافة الذاكر التلقائي"
+msgstr "تفعيل تذكيرات الذاكر التلقائية"
 
 #: alzaker/globalPlugins/alzaker/settings.py:32
 msgid "Reminder type:"
@@ -61,7 +61,7 @@ msgstr "ملفات صوتية"
 
 #: alzaker/globalPlugins/alzaker/settings.py:34
 msgid "Windows notification"
-msgstr "إشعار ويندوز (Notification)"
+msgstr "إشعار ويندوز"
 
 #: alzaker/globalPlugins/alzaker/settings.py:38
 msgid "Minutes between reminders:"
@@ -77,7 +77,7 @@ msgstr "تبرع للمطور"
 
 #: alzaker/globalPlugins/alzaker/__init__.py:215
 msgid "Count a tasbih and speak the number"
-msgstr "عدّ التسبيح ونطق الرقم"
+msgstr "عدّ التسبيح ونطق العدد"
 
 #: alzaker/globalPlugins/alzaker/settings.py:49
 msgid "Tasbih target:"
