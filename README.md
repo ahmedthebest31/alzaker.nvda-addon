@@ -9,10 +9,11 @@ Alzaker is an NVDA screen reader add-on that reminds users of Islamic remembranc
 
 ## 🌟 Features
 
-- **Toggle Sounds**: Quickly turn remembrance reminders on/off with `NVDA+Alt+Z`. Further customization available under `NVDA menu Preferences > Input gestures > alzaker`.
-- **Settings Page**: Personalize your experience by choosing between spoken TTS, recorded audio, or Windows notifications for remembrance delivery. Set your preferred reminder interval.
+- **Speak Now**: `NVDA+Alt+Z` speaks a random dhikr immediately. Reminders are switched on and off in `NVDA menu > Preferences > Settings > Alzaker`, together with the interval, the reminder type and the volume. The shortcuts can be changed under `NVDA menu > Preferences > Input gestures > Alzaker`.
+- **Settings Page**: Choose spoken TTS, recorded audio or Windows notifications for the reminders, and set the interval between them.
 - **Copy to Clipboard**: Copy the last spoken remembrance to the system clipboard with `NVDA+Alt+X`. When a recorded audio reminder plays, the text copied is that recording's own dhikr.
 - **Tasbih Counter**: Count with `NVDA+Alt+C`. The number is spoken as you go, and when you reach your target (33 by default) a sound plays, NVDA says you reached it, and the counter starts again from zero. The target and the sound are on the same settings page.
+- **Notification Fallback**: A Windows notification reminder stays on screen for its normal time. If the notification cannot be shown, NVDA speaks the dhikr instead.
 - **Compatibility**: Runs on NVDA 2019.3 and newer, on Windows.
 - **Multilingual**: The interface follows NVDA's language, in English or Arabic.
 
@@ -32,7 +33,7 @@ For users on NVDA 2023.2 or newer:
 
 ## Alzaker on Android
 
-The same adhkar as a phone app, also free and open source:
+Alzaker is also a phone app, and it is not just the same features: it has everything this add-on does and much more, including a complete adhkar library. Free, open source, 3 MB.
 
 <a href="https://play.google.com/store/apps/details?id=com.ahmedsamy.alzaker">
   <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="250" />
@@ -50,7 +51,7 @@ The add-on is plain Python, and the tests do not need NVDA, a display or an audi
 - `uv run pytest tests` runs the suite.
 - `uv run ruff check alzaker tests` and `uv run ruff format alzaker tests` keep it clean.
 
-Continuous integration runs the lint, the format check and the tests on every push and pull request, then builds the `.nvda-addon` file and its checksum. A tag starting with `v` publishes that build as a release.
+Continuous integration runs the lint, the format check and the tests on every push and pull request, then builds the `.nvda-addon` file and its checksum. A tag starting with `v` publishes that build as a release and submits it to the NVDA add-on store.
 
 The interface strings live in `alzaker/locale/`. Edit `alzaker/locale/ar/LC_MESSAGES/nvda.po` and compile it to `nvda.mo` next to it.
 
